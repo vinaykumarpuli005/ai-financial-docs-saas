@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Financial Document Processor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="max-w-2xl w-full bg-white rounded-2xl shadow-2xl p-8">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                📄 AI Financial Document Processor
+            </h1>
+            <p class="text-gray-600">
+                Upload invoices, receipts, or bank statements for AI-powered extraction
+            </p>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center mb-6">
+            <input
+                type="file"
+                id="fileInput"
+                accept=".pdf,.png,.jpg,.jpeg"
+                class="hidden"
+            />
+            <button
+                onclick="document.getElementById('fileInput').click()"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200"
+            >
+                📤 Upload Document
+            </button>
+            <p class="text-sm text-gray-500 mt-4">
+                Supported: PDF, PNG, JPEG (max 10MB)
+            </p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="hidden">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Extracted Data</h2>
+            <div id="resultContent" class="bg-gray-50 rounded-lg p-4">
+                <p class="text-gray-500">Processing...</p>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="hidden text-center mt-4">
+            <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            <p class="text-gray-600 mt-2">Processing document...</p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "http://localhost:8000";
+
+        document.getElementById('fileInput').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Show loading
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('results').classList.add('hidden');
+
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+
+                const response = await fetch(`${API_BASE}/api/v1/documents/upload`, {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // Show results
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('results').classList.remove('hidden');
+
+                document.getElementById('resultContent').innerHTML = `
+                    <div class="space-y-3">
+                        <p><strong>Document ID:</strong> ${data.document_id}</p>
+                        <p><strong>Filename:</strong> ${data.filename}</p>
+                        <p><strong>Status:</strong> <span class="text-green-600 font-semibold">${data.status}</span></p>
+                        <p><strong>Processing Time:</strong> ${data.processing_time}s</p>
+                        <div class="mt-4">
+                            <h3 class="font-semibold mb-2">Extracted Data:</h3>
+                            <pre class="bg-gray-100 p-3 rounded overflow-auto text-sm">${JSON.stringify(data.extracted_data, null, 2)}</pre>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('results').classList.remove('hidden');
+                document.getElementById('resultContent').innerHTML = `
+                    <div class="text-red-600">
+                        <p><strong>Error:</strong> ${error.message}</p>
+                        <p class="text-sm mt-2">Make sure the backend server is running on port 8000.</p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
