@@ -1,11 +1,19 @@
 # AI Financial Document Processor
 
+[![CI Pipeline](https://github.com/vinaykumarpuli005/ai-financial-docs-saas/actions/workflows/ci.yml/badge.svg)](https://github.com/vinaykumarpuli005/ai-financial-docs-saas/actions/workflows/ci.yml)
+[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.109-009688.svg)](https://fastapi.tiangolo.com/)
+[![Docker](https://img.shields.io/badge/docker-ready-2496ED.svg)](https://www.docker.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A production-ready full-stack AI platform for extracting structured data from financial documents (invoices, receipts, bank statements).
 
 Built by **Vinay Kumar Puli** — ML Engineer & Data Scientist specializing in banking and finance AI systems.
  
 📊 **GitHub:** https://github.com/vinaykumarpuli005/ai-financial-docs-saas  
 🌐 **Portfolio:** https://vinaykumarpuli005.github.io/portfolio/
+
+![App Screenshot](docs/screenshot.png)
 
 ---
 
