@@ -3,8 +3,7 @@
 A production-ready full-stack AI platform for extracting structured data from financial documents (invoices, receipts, bank statements).
 
 Built by **Vinay Kumar Puli** — ML Engineer & Data Scientist specializing in banking and finance AI systems.
-
-🔗 **Live Demo:** [Your GitHub Pages link]  
+ 
 📊 **GitHub:** https://github.com/vinaykumarpuli005/ai-financial-docs-saas  
 🌐 **Portfolio:** https://vinaykumarpuli005.github.io/portfolio/
 
