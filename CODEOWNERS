@@ -1,0 +1,17 @@
+# Code owners for AI Financial Document Processor
+
+# Default owners for everything
+*       @vinaykumarpuli005
+
+# Backend code
+/backend/   @vinaykumarpuli005
+
+# Frontend code
+/frontend/  @vinaykumarpuli005
+
+# Documentation
+/docs/      @vinaykumarpuli005
+README.md   @vinaykumarpuli005
+
+# CI/CD configuration
+.github/    @vinaykumarpuli005
