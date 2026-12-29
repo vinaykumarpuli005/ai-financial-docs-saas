@@ -1,14 +1,15 @@
 """Main FastAPI application for AI Financial Document Processing SaaS."""
 
-from fastapi import FastAPI, HTTPException, UploadFile, File, Depends
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
-import uvicorn
+import logging
 import os
 import shutil
-from pathlib import Path
-import logging
 import time
+from pathlib import Path
+
+import uvicorn
+from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
 
 # Configure logging
 logging.basicConfig(
@@ -38,8 +39,10 @@ app.add_middleware(
 # Data Models
 # ============================================================
 
+
 class DocumentUploadResponse(BaseModel):
     """Response model for document upload."""
+
     document_id: str = Field(..., description="Unique document identifier")
     filename: str = Field(..., description="Original filename")
     status: str = Field(..., description="Processing status")
@@ -50,6 +53,7 @@ class DocumentUploadResponse(BaseModel):
 
 class HealthCheck(BaseModel):
     """Health check response."""
+
     status: str = "healthy"
     version: str = "1.0.0"
     ml_model_loaded: bool = True
@@ -59,6 +63,7 @@ class HealthCheck(BaseModel):
 # ============================================================
 # Routes
 # ============================================================
+
 
 @app.get("/", tags=["root"])
 async def root():
@@ -138,7 +143,7 @@ async def upload_document(file: UploadFile = File(...)):
             "date": "2024-12-24",
             "line_items": [
                 {"description": "Consulting Services", "amount": 1000.00},
-                {"description": "Tax Advisory", "amount": 250.00}
+                {"description": "Tax Advisory", "amount": 250.00},
             ],
         },
         processing_time=processing_time,
@@ -168,7 +173,7 @@ async def get_document(document_id: str):
             "date": "2024-12-24",
             "line_items": [
                 {"description": "Consulting Services", "amount": 1000.00},
-                {"description": "Tax Advisory", "amount": 250.00}
+                {"description": "Tax Advisory", "amount": 250.00},
             ],
         },
         processing_time=1.2,
@@ -179,6 +184,7 @@ async def get_document(document_id: str):
 # ============================================================
 # API Metadata
 # ============================================================
+
 
 @app.get("/api/v1/info", tags=["metadata"])
 async def api_info():

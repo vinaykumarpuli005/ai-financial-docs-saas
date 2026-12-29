@@ -1,9 +1,10 @@
 """Document processing routes for v1 API."""
 
-from fastapi import APIRouter, UploadFile, File, HTTPException
-from pathlib import Path
-import uuid
 import time
+import uuid
+from pathlib import Path
+
+from fastapi import APIRouter, File, HTTPException, UploadFile
 
 router = APIRouter(prefix="/v1/documents", tags=["documents"])
 
@@ -51,6 +52,7 @@ async def upload_document(file: UploadFile = File(...)):
     file_path = upload_dir / f"{document_id}_{file.filename}"
     with file_path.open("wb") as buffer:
         import shutil
+
         shutil.copyfileobj(file.file, buffer)
 
     # Simulate processing time

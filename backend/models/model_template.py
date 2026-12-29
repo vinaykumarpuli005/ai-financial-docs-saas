@@ -4,11 +4,11 @@ Replace this with your actual trained model from your banking internships.
 Your existing models: PyTorch/TensorFlow for fraud detection, credit risk, etc.
 """
 
-import os
 import json
-import pickle
-from typing import Dict, Any, Optional
 import logging
+import os
+import pickle
+from typing import Any, Dict, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +35,9 @@ class FinancialDocumentModel:
                 self.is_loaded = True
                 logger.info(f"Model loaded from {self.model_path}")
             else:
-                logger.warning(f"Model file not found: {self.model_path}. Using mock mode.")
+                logger.warning(
+                    f"Model file not found: {self.model_path}. Using mock mode."
+                )
                 self.is_loaded = False
         except Exception as e:
             logger.error(f"Failed to load model: {e}")

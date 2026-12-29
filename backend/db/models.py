@@ -1,6 +1,6 @@
 """Database models for the Financial Document SaaS."""
 
-from sqlalchemy import Column, Integer, String, Float, DateTime, Text, Boolean
+from sqlalchemy import Boolean, Column, DateTime, Float, Integer, String, Text
 from sqlalchemy.ext.declarative import declarative_base
 
 Base = declarative_base()
@@ -15,13 +15,18 @@ class Document(Base):
     document_id = Column(String(36), unique=True, index=True, nullable=False)
     filename = Column(String(255), nullable=False)
     storage_path = Column(String(500), nullable=False)
-    status = Column(String(50), default="pending")  # pending, processing, processed, failed
+    status = Column(
+        String(50), default="pending"
+    )  # pending, processing, processed, failed
     extracted_data = Column(Text, nullable=True)  # JSON string
     processing_time = Column(Float, nullable=True)
     word_count = Column(Integer, nullable=True, default=0)
-    created_at = Column(DateTime, nullable=False, default=__import__("datetime").datetime.utcnow)
+    created_at = Column(
+        DateTime, nullable=False, default=__import__("datetime").datetime.utcnow
+    )
     updated_at = Column(
-        DateTime, nullable=False,
+        DateTime,
+        nullable=False,
         default=__import__("datetime").datetime.utcnow,
         onupdate=__import__("datetime").datetime.utcnow,
     )
@@ -31,6 +36,7 @@ class Document(Base):
     def extracted_data_dict(self) -> dict:
         """Return extracted_data as a Python dict."""
         import json
+
         if self.extracted_data:
             return json.loads(self.extracted_data)
         return {}
@@ -46,9 +52,12 @@ class User(Base):
     hashed_password = Column(String(255), nullable=False)
     is_active = Column(Boolean, default=True)
     is_superuser = Column(Boolean, default=False)
-    created_at = Column(DateTime, nullable=False, default=__import__("datetime").datetime.utcnow)
+    created_at = Column(
+        DateTime, nullable=False, default=__import__("datetime").datetime.utcnow
+    )
     updated_at = Column(
-        DateTime, nullable=False,
+        DateTime,
+        nullable=False,
         default=__import__("datetime").datetime.utcnow,
         onupdate=__import__("datetime").datetime.utcnow,
     )
