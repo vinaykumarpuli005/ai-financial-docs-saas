@@ -54,11 +54,17 @@ logs/
 # Uploads
 uploads/*
 !uploads/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
 
 # Model artifacts
 *.pkl
 *.h5
 *.onnx
+
+# Trained model placeholder (keep the README, ignore model files)
+backend/models/trained/*
+!backend/models/trained/README.md
 
 # Mac
 __MACOSX/
