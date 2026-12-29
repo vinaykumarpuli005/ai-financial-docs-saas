@@ -45,7 +45,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install flake8 black isort
+          pip install --upgrade pip
+          pip install flake8==7.0.0 black==24.10.0 isort==5.13.2
 
       - name: Run linters
         run: |
